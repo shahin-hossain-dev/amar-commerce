@@ -1,8 +1,9 @@
 import express, { Application } from 'express';
 import cors from 'cors';
-import routes from './app/routes/intex';
+
 import routeNotFound from './app/middlewares/routeNotFound';
 import globalErrorHandler from './app/middlewares/globalErrorHandler';
+import router from './app/routes';
 const app: Application = express();
 
 //middleware
@@ -21,7 +22,7 @@ app.get('/api/v1', (req, res, next) => {
   }
 });
 
-app.use('/api/v1', routes);
+app.use('/api/v1', router);
 
 app.use(globalErrorHandler);
 app.use(routeNotFound);

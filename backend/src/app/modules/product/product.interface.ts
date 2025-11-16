@@ -1,10 +1,8 @@
-import { Decimal } from '@prisma/client/runtime/index-browser';
-
 export type TProduct = {
   id: string;
   productName: string;
   productDescription: string;
-  discountPercent?: Decimal;
+  discountPercent?: number;
   categoryId: string;
   thumbnail: string;
   brandId: string;
@@ -16,7 +14,7 @@ export type TProduct = {
   isSuitableForYou: boolean;
   isFeatured: boolean;
   userId: string;
-  images: TProductImage[];
+  images?: TProductImage[];
   productOptions?: TProductOptions[];
 };
 

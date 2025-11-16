@@ -5,8 +5,8 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
+  output   = "./generated/prisma"
 }
 
 datasource db {
@@ -36,7 +36,7 @@ model Product {
   isHotDeal Boolean @default(false)
   isSuitableForYou Boolean @default(false)
   isFeatured Boolean @default(false)
-  userId String
+  userId String?
   images ProductImage[]
   productOptions ProductOption[]
   createdAt DateTime @default(now())
